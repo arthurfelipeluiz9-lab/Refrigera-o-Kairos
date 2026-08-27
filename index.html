@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refrigeração Kairós — Assistência Técnica em Olaria, RJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petrol-900:#0a2440;
+    --petrol-800:#0f3358;
+    --petrol-700:#164575;
+    --copper-500:#2f7dc9;
+    --copper-300:#8fc1f0;
+    --yellow-500:#f5b400;
+    --yellow-300:#ffd966;
+    --cream-100:#eef4f9;
+    --cream-200:#d6e4ee;
+    --ink-900:#0c1e30;
+    --ok-500:#4c8fb0;
+    --warn-500:#2f7dc9;
+    --cold-500:#4c8fb0;
+    --radius:2px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream-100);
+    color:var(--ink-900);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  h1,h2,h3{font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.01em;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--petrol-900);
+    border-bottom:2px solid var(--yellow-500);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+    max-width:var(--maxw); margin:0 auto;
+    gap:24px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    color:var(--cream-100);
+  }
+  .main-nav{
+    display:flex; gap:28px;
+    margin-right:auto;
+    margin-left:36px;
+  }
+  .main-nav a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--cream-200);
+    text-decoration:none;
+    padding:4px 0;
+    border-bottom:1px solid transparent;
+  }
+  .main-nav a:hover{ color:var(--cream-100); border-bottom-color:var(--yellow-500); }
+  @media (max-width: 760px){
+    .main-nav{ display:none; }
+  }
+  .brand-mark{
+    width:34px; height:34px;
+    flex-shrink:0;
+  }
+  .brand-text{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    line-height:1.1;
+  }
+  .brand-text span{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.58rem;
+    letter-spacing:0.18em;
+    color:var(--copper-300);
+    font-weight:400;
+    margin-top:2px;
+  }
+  .call-btn{
+    background:var(--yellow-500);
+    color:var(--petrol-900);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    font-weight:600;
+    padding:9px 16px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    white-space:nowrap;
+    border:2px solid var(--yellow-500);
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .call-btn:hover{ background:transparent; color:var(--yellow-300); border-color:var(--yellow-300); }
+  .call-btn:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--yellow-500); outline-offset:3px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      repeating-linear-gradient(0deg, rgba(244,239,228,0.035) 0px, rgba(244,239,228,0.035) 1px, transparent 1px, transparent 42px),
+      var(--petrol-900);
+    color:var(--cream-100);
+    padding:48px 0 56px;
+    position:relative;
+    border-bottom:1px solid var(--petrol-700);
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:0;
+    align-items:stretch;
+    border:1px solid var(--petrol-700);
+  }
+  .hero-inner > div:first-child{
+    padding:40px 36px;
+    border-right:1px solid var(--petrol-700);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    color:var(--copper-300);
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px; height:1px;
+    background:var(--copper-300);
+  }
+  .hero h1{
+    font-size:clamp(1.9rem, 4vw, 2.9rem);
+    line-height:1.12;
+    font-weight:700;
+    max-width:16ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--copper-300);
+  }
+  .hero p{
+    font-family:'Inter', sans-serif;
+    font-size:1.02rem;
+    line-height:1.55;
+    color:var(--cream-200);
+    max-width:46ch;
+    margin-top:20px;
+  }
+  .hero-actions{
+    display:flex; gap:12px; flex-wrap:wrap;
+    margin-top:30px;
+  }
+  .btn-primary, .btn-ghost{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    padding:12px 22px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all 0.15s ease;
+  }
+  .btn-primary{
+    background:var(--yellow-500);
+    color:var(--petrol-900);
+    font-weight:600;
+    border:2px solid var(--yellow-500);
+  }
+  .btn-primary:hover{ background:var(--yellow-300); border-color:var(--yellow-300); }
+  .btn-ghost{
+    border:2px solid rgba(244,239,228,0.4);
+    color:var(--cream-100);
+  }
+  .btn-ghost:hover{ border-color:var(--cream-100); background:rgba(244,239,228,0.06); }
+
+  .rating-line{
+    margin-top:26px;
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--cream-200);
+  }
+  .rating-line strong{ color:var(--copper-300); font-size:0.92rem; }
+
+  /* ---------- gauge signature ---------- */
+  .gauge-wrap{
+    display:flex; flex-direction:column; align-items:center;
+    justify-content:center;
+    padding:32px 24px;
+  }
+  .gauge-caption{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    color:var(--cream-200);
+    text-transform:uppercase;
+    margin-top:6px;
+    text-align:center;
+  }
+  .gauge-caption b{ color:var(--copper-300); }
+  #needle{
+    transform-origin:150px 150px;
+    animation:sweep 1.8s cubic-bezier(.2,.9,.25,1) forwards;
+  }
+  @keyframes sweep{
+    0%{ transform:rotate(-95deg); }
+    60%{ transform:rotate(28deg); }
+    100%{ transform:rotate(8deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #needle{ animation:none; transform:rotate(8deg); }
+  }
+
+  /* ---------- section shared ---------- */
+  section{ padding:64px 0; }
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    flex-wrap:wrap; gap:10px;
+    margin-bottom:34px;
+    border-bottom:1px solid var(--cream-200);
+    padding-bottom:16px;
+  }
+  .section-head h2{
+    font-size:1.5rem;
+    font-weight:600;
+    color:var(--petrol-900);
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    color:var(--copper-500);
+    letter-spacing:0.1em;
+  }
+
+  /* ---------- services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:#b7c9d9;
+    border:2px solid #b7c9d9;
+  }
+  .service-card{
+    background:var(--cream-100);
+    padding:24px 20px;
+    transition:background 0.15s ease;
+  }
+  .service-card:hover{ background:#fffdf8; }
+  .service-idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--copper-500);
+  }
+  .service-card h3{
+    font-size:1rem;
+    font-weight:600;
+    margin-top:10px;
+    color:var(--petrol-900);
+    text-transform:none;
+    letter-spacing:0;
+  }
+  .service-card p{
+    font-size:0.85rem;
+    color:#4b5654;
+    margin-top:6px;
+    line-height:1.4;
+  }
+
+  /* ---------- trust / about ---------- */
+  .about{
+    background:var(--petrol-800);
+    color:var(--cream-100);
+  }
+  .about .section-head{ border-color:rgba(244,239,228,0.18); }
+  .about .section-head h2{ color:var(--cream-100); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .about p{
+    font-size:0.98rem;
+    line-height:1.65;
+    color:var(--cream-200);
+    max-width:56ch;
+  }
+  .about p + p{ margin-top:16px; }
+  .stat-list{
+    display:flex; flex-direction:column; gap:0;
+    border-top:1px solid rgba(244,239,228,0.18);
+  }
+  .stat-row{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:16px 0;
+    border-bottom:1px solid rgba(244,239,228,0.18);
+  }
+  .stat-row .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    color:var(--cream-200);
+    letter-spacing:0.05em;
+  }
+  .stat-row .value{
+    font-family:'Oswald', sans-serif;
+    font-size:1.3rem;
+    color:var(--copper-300);
+    font-weight:600;
+  }
+  .tip-box{
+    margin-top:28px;
+    border:1px solid var(--copper-500);
+    padding:16px 18px;
+    font-size:0.86rem;
+    line-height:1.5;
+    color:var(--cream-200);
+  }
+  .tip-box b{ color:var(--copper-300); }
+
+  /* ---------- contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:2px solid var(--petrol-900);
+  }
+  .contact-col{ padding:32px; }
+  .contact-col + .contact-col{ border-left:2px solid var(--petrol-900); }
+  .contact-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:12px 0;
+    border-bottom:1px dashed var(--cream-200);
+    gap:16px;
+  }
+  .contact-row:last-child{ border-bottom:none; }
+  .contact-row .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:#6b756f;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .contact-row .val{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    text-align:right;
+  }
+  .contact-row a.val{ color:var(--petrol-900); text-decoration:none; }
+  .contact-row a.val:hover{ color:var(--copper-500); }
+  .hours-table{ width:100%; border-collapse:collapse; }
+  .hours-table td{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    padding:8px 0;
+    border-bottom:1px dashed var(--cream-200);
+  }
+  .hours-table tr:last-child td{ border-bottom:none; }
+  .hours-table td:first-child{ color:#6b756f; }
+  .hours-table td:last-child{ text-align:right; font-weight:600; color:var(--petrol-900); }
+  .status-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    padding:4px 10px;
+    background:#dbe9f7;
+    color:var(--copper-500);
+    border-radius:100px;
+    margin-bottom:16px;
+  }
+  .status-pill::before{
+    content:''; width:6px; height:6px; border-radius:50%; background:var(--yellow-500);
+  }
+  .payments{
+    margin-top:20px;
+    display:flex; gap:8px; align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:#6b756f;
+  }
+  .payments span{
+    border:1px solid var(--cream-200);
+    padding:4px 8px;
+    border-radius:2px;
+  }
+
+  .final-cta{
+    background:var(--yellow-500);
+    color:var(--petrol-900);
+    text-align:center;
+    padding:52px 0;
+  }
+  .final-cta h2{
+    color:var(--petrol-900);
+    font-size:clamp(1.5rem, 3.4vw, 2.1rem);
+  }
+  .final-cta p{ margin-top:10px; font-size:0.95rem; color:var(--petrol-800); }
+  .final-cta .hero-actions{ justify-content:center; margin-top:26px; }
+  .final-cta .btn-primary{ background:var(--petrol-900); border-color:var(--petrol-900); color:var(--cream-100); }
+  .final-cta .btn-primary:hover{ background:var(--petrol-800); }
+  .final-cta .btn-ghost{ border-color:rgba(10,36,64,0.4); color:var(--petrol-900); }
+  .final-cta .btn-ghost:hover{ background:rgba(10,36,64,0.08); }
+
+  footer{
+    background:var(--ink-900);
+    color:#8a938e;
+    padding:28px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    border-top:2px solid var(--yellow-500);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width: 880px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-inner > div:first-child{ border-right:none; border-bottom:1px solid var(--petrol-700); }
+    .gauge-wrap{ order:-1; margin-bottom:0; }
+    .services-grid{ grid-template-columns:repeat(2, 1fr); }
+    .about-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .contact-col + .contact-col{ border-left:none; border-top:1px solid var(--cream-200); }
+  }
+  @media (max-width: 520px){
+    .services-grid{ grid-template-columns:1fr; }
+    .header-inner{ padding:12px 16px; }
+    .wrap{ padding:0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <path d="M20,20 C16.5,14 16.5,6 20,3 C23.5,6 23.5,14 20,20 Z" fill="#8fc1f0"/>
+        <path d="M20,20 C16.5,14 16.5,6 20,3 C23.5,6 23.5,14 20,20 Z" fill="#2f7dc9" transform="rotate(90 20 20)"/>
+        <path d="M20,20 C16.5,14 16.5,6 20,3 C23.5,6 23.5,14 20,20 Z" fill="#8fc1f0" transform="rotate(180 20 20)"/>
+        <path d="M20,20 C16.5,14 16.5,6 20,3 C23.5,6 23.5,14 20,20 Z" fill="#2f7dc9" transform="rotate(270 20 20)"/>
+        <circle cx="20" cy="20" r="3.2" fill="#f5b400"/>
+      </svg>
+      <div class="brand-text">Kairós<span>Refrigeração</span></div>
+    </div>
+    <nav class="main-nav">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="call-btn" href="tel:+552122700527">☎ (21) 2270-0527</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Assistência técnica · Olaria, Rio de Janeiro</div>
+      <h1>Conserto e manutenção de eletrodomésticos</h1>
+      <p>Instalação, manutenção, conserto, compra e venda — com garantia e peças originais para todas as marcas. Atendimento agendado, no mesmo dia.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="tel:+5521989873334">Ligar agora →</a>
+        <a class="btn-ghost" href="https://wa.me/5521998487894" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+      <div class="rating-line">
+        R. Firmino Gameleira, 786 - Lj B, Olaria
+      </div>
+    </div>
+
+    <div class="gauge-wrap">
+      <svg width="280" height="180" viewBox="0 0 300 190">
+        <path d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="#164575" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 30 150 A 120 120 0 0 1 105 42" fill="none" stroke="#8fc1f0" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 105 42 A 120 120 0 0 1 195 42" fill="none" stroke="#2f7dc9" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 195 42 A 120 120 0 0 1 270 150" fill="none" stroke="#0a2440" stroke-width="14" stroke-linecap="round"/>
+        <text x="55" y="175" fill="#a9c9e0" font-family="IBM Plex Mono" font-size="10">FRIO</text>
+        <text x="140" y="24" fill="#cfe3f5" font-family="IBM Plex Mono" font-size="10">IDEAL</text>
+        <text x="228" y="175" fill="#9fb8d6" font-family="IBM Plex Mono" font-size="10">QUENTE</text>
+        <g id="needle">
+          <line x1="150" y1="150" x2="150" y2="52" stroke="#eef4f9" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <circle cx="150" cy="150" r="9" fill="#eef4f9"/>
+        <circle cx="150" cy="150" r="4" fill="#f5b400"/>
+      </svg>
+      <div class="gauge-caption">Diagnóstico técnico · <b>visita agendada</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>O que consertamos</h2>
+      <div class="section-num">01 / SERVIÇOS</div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-idx">AR</div><h3>Ar-condicionado</h3><p>Instalação, manutenção e higienização de todas as marcas.</p></div>
+      <div class="service-card"><div class="service-idx">GE</div><h3>Geladeira</h3><p>Conserto de compressor, gaveteiro, degelo e vedação.</p></div>
+      <div class="service-card"><div class="service-idx">ML</div><h3>Máquina de lavar</h3><p>Vazamento, centrifugação e troca de peças.</p></div>
+      <div class="service-card"><div class="service-idx">LL</div><h3>Lava-louças</h3><p>Manutenção completa e instalação.</p></div>
+      <div class="service-card"><div class="service-idx">MO</div><h3>Micro-ondas</h3><p>Reparo de placa, magnetron e giratório.</p></div>
+      <div class="service-card"><div class="service-idx">SE</div><h3>Secadora</h3><p>Aquecimento, tambor e sistema de ventilação.</p></div>
+      <div class="service-card"><div class="service-idx">FO</div><h3>Fogão</h3><p>Acendimento, forno e troca de registros.</p></div>
+      <div class="service-card"><div class="service-idx">BE</div><h3>Bebedouro</h3><p>Refrigeração e troca de filtro.</p></div>
+      <div class="service-card"><div class="service-idx">AC</div><h3>Autoclave</h3><p>Manutenção para clínicas e consultórios.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Por que a Kairós</h2>
+      <div class="section-num">02 / SOBRE</div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Compra, venda, instalação e conserto com garantia e qualidade de todas as marcas. Atendemos Olaria e a Zona Norte do Rio há anos, com peças originais e visita técnica agendada.</p>
+        <p>Cartão Visa e Mastercard aceitos em qualquer serviço.</p>
+        <div class="tip-box">
+          <b>Dica Kairós:</b> faça manutenção anual no seu ar-condicionado — evita a queima do compressor e reduz o risco de alergias.
+        </div>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row"><span class="label">Bairro</span><span class="value">Olaria</span></div>
+        <div class="stat-row"><span class="label">Atendimento</span><span class="value">Todas as marcas</span></div>
+        <div class="stat-row"><span class="label">Formas de pagto.</span><span class="value">Visa / Master</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Fale com a loja</h2>
+      <div class="section-num">03 / CONTATO</div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-col">
+        <span class="status-pill">Fechado agora · abre sex. às 08:00</span>
+        <div class="contact-row"><span class="label">Endereço</span><a class="val" href="https://www.google.com/maps/search/?api=1&query=R.+Firmino+Gameleira%2C+786+Lj+B+Olaria+Rio+de+Janeiro" target="_blank" rel="noopener">R. Firmino Gameleira, 786 - Lj B, Olaria</a></div>
+        <div class="contact-row"><span class="label">Telefone</span><a class="val" href="tel:+552137676981">3137-6981</a></div>
+        <div class="contact-row"><span class="label">Telefone</span><a class="val" href="tel:+552122700527">2270-0527</a></div>
+        <div class="contact-row"><span class="label">WhatsApp</span><a class="val" href="https://wa.me/5521998487894" target="_blank" rel="noopener">99848-7894</a></div>
+        <div class="contact-row"><span class="label">Loja</span><a class="val" href="tel:+5521989873334">98987-3334</a></div>
+        <div class="contact-row"><span class="label">Site</span><a class="val" href="https://www.refrigeracaokairos.com.br" target="_blank" rel="noopener">refrigeracaokairos.com.br</a></div>
+        <div class="contact-row"><span class="label">Instagram</span><a class="val" href="https://instagram.com/refrigeracao.kairos" target="_blank" rel="noopener">@refrigeracao.kairos</a></div>
+        <div class="payments"><span>VISA</span><span>MASTERCARD</span></div>
+      </div>
+      <div class="contact-col">
+        <table class="hours-table">
+          <tr><td>Segunda</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Terça</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Quarta</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Quinta</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Sexta</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Sábado</td><td>08:00 – 13:00</td></tr>
+          <tr><td>Domingo</td><td>Fechado</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Precisa de assistência técnica?</h2>
+    <p>Fale agora com a Kairós e agende sua visita.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="tel:+552122700527">☎ (21) 2270-0527</a>
+      <a class="btn-ghost" href="https://wa.me/5521998487894" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© Refrigeração Kairós — Olaria, Rio de Janeiro</span>
+    <a href="https://instagram.com/refrigeracao.kairos" target="_blank" rel="noopener" style="color:#8a938e; text-decoration:none;">@refrigeracao.kairos no Instagram</a>
+  </div>
+</footer>
+
+</body>
+</html>
